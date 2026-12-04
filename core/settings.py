@@ -5,7 +5,10 @@ import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Security
+# ==========================================
+# SECURITY SETTINGS
+# ==========================================
+
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-insecure-local-development-key-change-me'
@@ -13,12 +16,25 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
-ALLOWED_HOSTS = os.environ.get(
-    'ALLOWED_HOSTS',
-    'localhost,127.0.0.1'
-).split(',')
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        'ALLOWED_HOSTS',
+        'localhost,127.0.0.1,kabarak-second-hand.onrender.com'
+    ).split(',')
+    if host.strip()
+]
 
-# Applications
+CSRF_TRUSTED_ORIGINS = [
+    f"https://{host}"
+    for host in ALLOWED_HOSTS
+    if host != 'localhost' and host != '127.0.0.1'
+]
+
+# ==========================================
+# APPLICATIONS
+# ==========================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -29,7 +45,10 @@ INSTALLED_APPS = [
     'marketplace',
 ]
 
-# Middleware
+# ==========================================
+# MIDDLEWARE
+# ==========================================
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -42,6 +61,10 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'core.urls'
+
+# ==========================================
+# TEMPLATES
+# ==========================================
 
 TEMPLATES = [
     {
@@ -60,7 +83,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'core.wsgi.application'
 
-# Database: PostgreSQL on Render, SQLite locally
+# ==========================================
+# DATABASE CONFIGURATION
+# ==========================================
+
 DATABASE_URL = os.environ.get('DATABASE_URL')
 
 if DATABASE_URL:
@@ -79,7 +105,10 @@ else:
         }
     }
 
-# Password validation
+# ==========================================
+# PASSWORD VALIDATION
+# ==========================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -95,32 +124,76 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# ==========================================
+# AUTHENTICATION
+# ==========================================
+
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
 
-# Internationalization
+# ==========================================
+# INTERNATIONALIZATION
+# ==========================================
+
 LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'Africa/Nairobi'
 USE_I18N = True
 USE_TZ = True
 
-# Static files
+# ==========================================
+# STATIC FILES
+# ==========================================
+
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Custom user model
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
+# ==========================================
+# CUSTOM USER MODEL
+# ==========================================
+
 AUTH_USER_MODEL = 'marketplace.CustomUser'
 
-# Media files
+# ==========================================
+# MEDIA FILES
+# ==========================================
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Email
+# ==========================================
+# EMAIL
+# ==========================================
+
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-# HTTPS/security settings on Render
+# ==========================================
+# RENDER HTTPS SETTINGS
+# ==========================================
+
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
+# ==========================================
+# DEFAULT PRIMARY KEY
+# ==========================================
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ==========================================
+# DIAGNOSTICS (SAFE: NO SECRETS)
+# ==========================================
+
+print("Django DEBUG:", DEBUG)
+print("Django ALLOWED_HOSTS:", ALLOWED_HOSTS)
+print("PostgreSQL configured:", bool(DATABASE_URL))
