@@ -25,11 +25,20 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# Explicitly trust the live Render website
 CSRF_TRUSTED_ORIGINS = [
-    f"https://{host}"
-    for host in ALLOWED_HOSTS
-    if host != 'localhost' and host != '127.0.0.1'
+    'https://kabarak-second-hand.onrender.com',
+    'http://localhost',
+    'http://127.0.0.1',
 ]
+
+# Add any additional trusted HTTPS origins from environment
+extra_csrf_origins = os.environ.get('CSRF_TRUSTED_ORIGINS', '')
+CSRF_TRUSTED_ORIGINS.extend(
+    origin.strip()
+    for origin in extra_csrf_origins.split(',')
+    if origin.strip()
+)
 
 # ==========================================
 # APPLICATIONS
@@ -180,9 +189,17 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 # ==========================================
 
 if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https'
+    )
+
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
+    SECURE_SSL_REDIRECT = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = 'DENY'
 
 # ==========================================
 # DEFAULT PRIMARY KEY
@@ -191,9 +208,10 @@ if not DEBUG:
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # ==========================================
-# DIAGNOSTICS (SAFE: NO SECRETS)
+# DIAGNOSTICS
 # ==========================================
 
 print("Django DEBUG:", DEBUG)
 print("Django ALLOWED_HOSTS:", ALLOWED_HOSTS)
+print("Django CSRF TRUSTED ORIGINS:", CSRF_TRUSTED_ORIGINS)
 print("PostgreSQL configured:", bool(DATABASE_URL))
