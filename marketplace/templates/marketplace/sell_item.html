@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px;">
+    <h2 style="text-align: center; color: var(--dark); margin-bottom: 30px; font-weight: 800;">Post an Item for Sale</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label>Item Title</label>
+        {{ form.title }}
+        <span class="error-text">{{ form.title.errors }}</span>
+
+        <label>Category</label>
+        {{ form.category }}
+        <span class="error-text">{{ form.category.errors }}</span>
+
+        <label>Description</label>
+        {{ form.description }}
+        <span class="error-text">{{ form.description.errors }}</span>
+
+        <div style="display: flex; gap: 15px;">
+            <div style="flex: 1;">
+                <label>Price (KES)</label>
+                {{ form.price }}
+                <span class="error-text">{{ form.price.errors }}</span>
+            </div>
+            <div style="flex: 1;">
+                <label>Condition</label>
+                {{ form.condition }}
+                <span class="error-text">{{ form.condition.errors }}</span>
+            </div>
+        </div>
+
+        <label>Upload Image</label>
+        {{ form.image }}
+        <span class="error-text">{{ form.image.errors }}</span>
+
+        <button type="submit" class="btn-primary" style="margin-top: 30px;">Publish Listing</button>
+    </form>
+</div>
+{% endblock %}

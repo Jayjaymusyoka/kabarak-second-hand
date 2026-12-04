@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .listing { display: flex; align-items: center; background: var(--glass); backdrop-filter: blur(15px); border-radius: 20px; padding: 20px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid var(--glass-border); transition: 0.3s; flex-wrap: wrap; gap: 20px; }
+    .listing:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.2); transform: translateY(-3px); }
+    .listing img { width: 100px; height: 100px; border-radius: 16px; object-fit: cover; background: #f1f5f9; border: 2px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .details { flex: 1; min-width: 200px; }
+    .status { font-size: 12px; font-weight: 800; padding: 8px 16px; border-radius: 50px; display: inline-block; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .status.available { background: #d1fae5; color: #065f46; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2); }
+    .status.sold { background: #fee2e2; color: #991b1b; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2); }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-sm { text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 14px; transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; border: none; cursor: pointer; }
+    .btn-sm:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+</style>
+
+<h2 style="margin-bottom: 30px; color: white; font-weight: 800; font-size: 28px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">🏷️ My Listings</h2>
+
+{% for product in products %}
+<div class="listing">
+    {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+    {% else %}
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=200&auto=format&fit=crop" alt="No image">
+    {% endif %}
+    
+    <div class="details">
+        <h3 style="font-size: 22px; margin-bottom: 5px; font-weight: 800; color: var(--dark);">{{ product.title }}</h3>
+        <div style="color: var(--primary); font-weight: 800; font-size: 20px;">KES {{ product.price }}</div>
+        {% if product.is_sold %}
+            <span class="status sold">Sold</span>
+        {% else %}
+            <span class="status available">Active</span>
+        {% endif %}
+    </div>
+    
+    <div class="actions">
+        <a href="{% url 'product_detail' product.id %}" class="btn-sm" style="background: #e0e7ff; color: var(--primary);">View</a>
+        {% if not product.is_sold %}
+            <a href="{% url 'mark_as_sold' product.id %}" class="btn-sm" style="background: var(--success); color: white;" onclick="return confirm('Mark this item as SOLD?')">Mark Sold</a>
+        {% endif %}
+        <a href="{% url 'delete_product' product.id %}" class="btn-sm" style="background: #fee2e2; color: var(--danger);" onclick="return confirm('Delete this listing permanently?')">Delete</a>
+    </div>
+</div>
+{% empty %}
+<div style="text-align: center; padding: 60px; background: var(--glass); border-radius: 24px; border: 1px dashed var(--glass-border);">
+    <div style="font-size: 50px; margin-bottom: 20px;">📦</div>
+    <h3 style="color: var(--dark); font-size: 24px; margin-bottom: 10px; font-weight: 800;">No listings yet</h3>
+    <p style="color: var(--text-muted); margin-bottom: 20px; font-weight: 500;">You haven't posted any items for sale.</p>
+    <a href="{% url 'sell_item' %}" class="btn-primary" style="max-width: 250px; margin: 0 auto;">+ Post First Item</a>
+</div>
+{% endfor %}
+{% endblock %}

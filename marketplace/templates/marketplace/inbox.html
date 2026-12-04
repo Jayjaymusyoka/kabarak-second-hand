@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .conversation-list { background: var(--glass); backdrop-filter: blur(20px); border-radius: 24px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); overflow: hidden; border: 1px solid var(--glass-border); }
+    .conversation { display: flex; align-items: center; padding: 25px; border-bottom: 1px solid rgba(255,255,255,0.2); text-decoration: none; color: inherit; transition: 0.3s; }
+    .conversation:hover { background: rgba(255,255,255,0.5); transform: scale(1.01); }
+    .conversation:last-child { border-bottom: none; }
+    .conv-image { width: 70px; height: 70px; border-radius: 16px; object-fit: cover; background: #f1f5f9; margin-right: 20px; border: 2px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .unread-badge { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 20px; margin-left: auto; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4); }
+</style>
+
+<h2 style="margin-bottom: 30px; color: white; font-weight: 800; font-size: 28px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">📩 Inbox</h2>
+
+<div class="conversation-list">
+    {% for conv in conversations %}
+        <a href="{% url 'chat_room' conv.product.id conv.other_user.id %}" class="conversation">
+            {% if conv.product.image %}
+                <img src="{{ conv.product.image.url }}" class="conv-image">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=100&auto=format&fit=crop" class="conv-image">
+            {% endif %}
+            
+            <div style="flex: 1;">
+                <div style="font-weight: 800; font-size: 18px; margin-bottom: 5px; color: var(--dark);">{{ conv.other_user.username }}</div>
+                <div style="font-size: 14px; color: var(--primary); margin-bottom: 5px; font-weight: 700;">Item: {{ conv.product.title }}</div>
+                <div style="font-size: 15px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 400px; font-weight: 500;">{{ conv.last_message.content }}</div>
+            </div>
+            
+            {% if conv.unread_count > 0 %}
+                <span class="unread-badge">{{ conv.unread_count }}</span>
+            {% endif %}
+        </a>
+    {% empty %}
+        <div style="text-align: center; padding: 60px;">
+            <div style="font-size: 50px; margin-bottom: 20px;">💬</div>
+            <h3 style="color: var(--dark); font-size: 24px; margin-bottom: 10px; font-weight: 800;">No messages yet</h3>
+            <p style="color: var(--text-muted); font-weight: 500;">When you contact a seller, your chats will appear here.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

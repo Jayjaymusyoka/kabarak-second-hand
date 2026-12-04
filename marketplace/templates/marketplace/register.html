@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2 style="text-align: center; color: var(--dark); margin-bottom: 5px; font-weight: 800;">Create an Account</h2>
+    <p style="text-align: center; color: #475569; font-size: 15px; margin-bottom: 30px; font-weight: 500;">Join Kabarak Online Second Hand</p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <label>Username</label>
+        {{ form.username }}
+        <span class="error-text">{{ form.username.errors }}</span>
+
+        <label>Email Address</label>
+        {{ form.email }}
+        <span class="error-text">{{ form.email.errors }}</span>
+
+        <label>Phone Number</label>
+        {{ form.phone_number }}
+        <span class="error-text">{{ form.phone_number.errors }}</span>
+
+        <label>Campus Location</label>
+        {{ form.campus_location }}
+        <span class="error-text">{{ form.campus_location.errors }}</span>
+
+        <label>Password</label>
+        {{ form.password1 }}
+        <span class="error-text">{{ form.password1.errors }}</span>
+
+        <label>Confirm Password</label>
+        {{ form.password2 }}
+        <span class="error-text">{{ form.password2.errors }}</span>
+
+        <button type="submit" class="btn-primary">Sign Up</button>
+    </form>
+    <p style="text-align: center; margin-top: 20px; font-size: 15px; color: #475569; font-weight: 500;">Already have an account? <a href="{% url 'login' %}" style="color: var(--primary); font-weight: 800; text-decoration: none;">Login here</a></p>
+</div>
+{% endblock %}
