@@ -9,7 +9,7 @@
     
     <style>
         :root { 
-            --primary: #6366f1; 
+            --primary: #4f46e5; 
             --secondary: #ec4899; 
             --accent: #f59e0b; 
             --success: #10b981; 
@@ -19,13 +19,12 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
         
-        /* BUSINESS/COMMERCE MOVING BACKGROUND */
+        /* SUBTLE COMMERCE BACKGROUND */
         body { color: var(--dark); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
         body::before {
             content: '';
             position: fixed;
             top: -5%; left: -5%; width: 110%; height: 110%;
-            /* Changed to a sleek business/commerce image */
             background-image: url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?q=80&w=1920&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
@@ -36,7 +35,7 @@
             content: '';
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(99, 102, 241, 0.7) 100%);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.82) 100%);
             z-index: -1;
         }
 
@@ -47,121 +46,137 @@
         
         /* 1. BRAND HEADER */
         .brand-header { 
-            background: linear-gradient(135deg, #4f46e5 0%, #ec4899 50%, #f59e0b 100%); 
+            background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%); 
             color: white; 
-            padding: 25px 20px; 
+            padding: 24px 20px; 
             display: flex; 
             flex-direction: column;
             align-items: center; 
             justify-content: center; 
-            gap: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4); 
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25); 
+            border-bottom: 1px solid rgba(255,255,255,0.12);
         }
 
         .brand-logo {
-            width: 60px;
-            height: 60px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.85);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
             background: white;
         }
 
         .brand-header h1 a { 
             color: white; 
             text-decoration: none; 
-            font-size: 28px; 
-            font-weight: 900; 
-            letter-spacing: -0.5px; 
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-size: 26px; 
+            font-weight: 800; 
+            letter-spacing: -0.3px; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.25);
             text-transform: uppercase;
         }
         
-        /* 2. ADVANCED FLOATING NAVIGATION BAR (No White Box) */
+        /* 2. STATIC NAVIGATION BAR (Stays in normal flow on scroll) */
         .main-nav {
-            background: transparent; /* Removed the white box */
-            padding: 20px;
+            background: transparent;
+            padding: 16px 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            gap: 18px;
+            position: static;
         }
         
-        /* ADVANCED BUTTON STYLES */
+        /* CLEAN TRANSPARENT NAV ACTIONS */
         .nav-btn { 
             text-decoration: none; 
-            padding: 12px 24px; 
-            border-radius: 50px; /* Pill shape */
-            font-weight: 800; 
-            font-size: 15px; 
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            border: 2px solid transparent; 
+            padding: 8px 12px; 
+            border-radius: 8px;
+            font-weight: 600; 
+            font-size: 14px; 
+            transition: color 0.2s ease, opacity 0.2s ease; 
+            border: none; 
             cursor: pointer; 
             display: inline-flex; 
             align-items: center; 
-            gap: 8px; 
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Subtle drop shadow */
+            gap: 7px; 
+            text-transform: none;
+            letter-spacing: 0.2px;
+            background: transparent;
+            color: #e2e8f0;
+            box-shadow: none;
         }
         
-        /* Hover effect for all buttons */
         .nav-btn:hover { 
-            transform: translateY(-4px) scale(1.05); 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4); 
+            background: transparent;
+            color: #ffffff;
+            opacity: 0.9;
+            transform: none;
+            box-shadow: none;
         }
 
-        /* Color Variations */
-        .nav-btn.primary { 
-            background: linear-gradient(135deg, #6366f1, #4f46e5); 
-            color: white; 
-            border-color: #818cf8; 
-        }
-        .nav-btn.primary:hover { box-shadow: 0 10px 25px rgba(99, 102, 241, 0.6); }
+        .nav-btn.primary { background: transparent; color: #e2e8f0; }
+        .nav-btn.primary:hover { color: #a5b4fc; }
 
-        .nav-btn.green { 
-            background: linear-gradient(135deg, #10b981, #059669); 
-            color: white; 
-            border-color: #34d399; 
-        }
-        .nav-btn.green:hover { box-shadow: 0 10px 25px rgba(16, 185, 129, 0.6); }
+        .nav-btn.green { background: transparent; color: #6ee7b7; }
+        .nav-btn.green:hover { color: #a7f3d0; }
         
-        .nav-btn.red { 
-            background: linear-gradient(135deg, #ef4444, #b91c1c); 
-            color: white; 
-            border-color: #f87171; 
-        }
-        .nav-btn.red:hover { box-shadow: 0 10px 25px rgba(239, 68, 68, 0.6); }
+        .nav-btn.red { background: transparent; color: #fca5a5; }
+        .nav-btn.red:hover { color: #fecaca; }
 
-        .nav-btn.admin { 
-            background: linear-gradient(135deg, #f59e0b, #d97706); 
-            color: white; 
-            border-color: #fbbf24; 
-        }
-        .nav-btn.admin:hover { box-shadow: 0 10px 25px rgba(245, 158, 11, 0.6); }
+        .nav-btn.admin { background: transparent; color: #fcd34d; }
+        .nav-btn.admin:hover { color: #fde68a; }
         
         /* MAIN CONTAINER */
-        .container { flex: 1; max-width: 1300px; margin: 10px auto 20px; padding: 0 20px; width: 100%; animation: fadeIn 0.4s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .container { flex: 1; max-width: 1300px; margin: 12px auto 28px; padding: 0 20px; width: 100%; animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* GLOBAL BACK BUTTON */
-        .global-back-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: white; font-weight: 800; font-size: 13px; margin-bottom: 15px; padding: 10px 20px; background: rgba(255, 255, 255, 0.15); border-radius: 50px; backdrop-filter: blur(5px); border: 2px solid rgba(255,255,255,0.3); transition: all 0.2s; text-transform: uppercase; }
-        .global-back-btn:hover { background: white; color: var(--primary); transform: translateX(-4px); box-shadow: 0 4px 15px rgba(255,255,255,0.3); }
+        /* BACK LINK */
+        .global-back-btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 7px; 
+            text-decoration: none; 
+            color: #cbd5e1; 
+            font-weight: 600; 
+            font-size: 13px; 
+            margin-bottom: 16px; 
+            padding: 6px 4px; 
+            background: transparent; 
+            border: none; 
+            transition: color 0.2s ease; 
+            box-shadow: none;
+        }
+        .global-back-btn:hover { background: transparent; color: #ffffff; transform: none; box-shadow: none; }
 
         /* FORM STYLES */
-        .form-container { background: white; padding: 35px; border-radius: 16px; box-shadow: 0 15px 30px rgba(0,0,0,0.3); width: 100%; max-width: 450px; margin: auto; }
+        .form-container { background: white; padding: 35px; border-radius: 14px; box-shadow: 0 15px 30px rgba(0,0,0,0.3); width: 100%; max-width: 450px; margin: auto; }
         .form-control { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 15px; margin-bottom: 15px; transition: 0.2s; background: #f8fafc; color: var(--dark); font-family: 'Outfit', sans-serif; font-weight: 500; }
-        .form-control:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); background: white; }
-        label { display: block; font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 6px; text-transform: uppercase; }
+        .form-control:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18); background: white; }
+        label { display: block; font-size: 12px; font-weight: 700; color: var(--dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
         
-        /* GLOBAL PRIMARY BUTTON */
-        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 14px; border: none; border-radius: 8px; font-size: 16px; font-weight: 800; cursor: pointer; width: 100%; text-decoration: none; display: block; text-align: center; margin-top: 15px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); text-transform: uppercase; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(236, 72, 153, 0.5); }
+        /* PRIMARY FORM BUTTON */
+        .btn-primary { 
+            background: var(--primary); 
+            color: white; 
+            padding: 13px 16px; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 15px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            width: 100%; 
+            text-decoration: none; 
+            display: block; 
+            text-align: center; 
+            margin-top: 12px; 
+            transition: background-color 0.2s ease; 
+            box-shadow: none; 
+        }
+        .btn-primary:hover { background: #4338ca; transform: none; box-shadow: none; }
         .error-text { color: var(--danger); font-size: 12px; font-weight: 600; margin-top: -10px; margin-bottom: 10px; display: block; }
     </style>
 </head>
@@ -172,10 +187,10 @@
         <h1><a href="{% url 'home' %}">Kabarak Online Second Hand</a></h1>
     </header>
 
-    <!-- 2. FLOATING ADVANCED NAVIGATION BAR -->
+    <!-- 2. STATIC NAVIGATION BAR -->
     <nav class="main-nav">
         {% if user.is_authenticated %}
-            <span style="font-weight: 900; font-size: 16px; margin-right: 10px; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+            <span style="font-weight: 700; font-size: 14px; margin-right: 8px; color: #f8fafc;">
                 <i class="fa-solid fa-circle-user"></i> {{ user.username }}
             </span>
             
